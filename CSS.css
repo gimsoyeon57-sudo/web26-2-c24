@@ -1,0 +1,125 @@
+/* 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "맑은 고딕", sans-serif;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/* 전체 배경 */
+body {
+    background-color: #f3f0fa;
+    width: 960px;
+    margin: 0 auto;
+}
+
+/* 헤더 */
+header {
+    background-color: #7965b5;
+    color: white;
+    text-align: center;
+    padding: 50px;
+    margin-top: 30px;
+    border-radius: 15px 15px 0 0;
+}
+
+header h1 {
+    font-size: 35px;
+    letter-spacing: 5px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+/* 네비게이션 */
+nav {
+    background-color: #514080;
+    height: 50px;
+}
+
+.outer-menu-item {
+    float: left;
+    position: relative;
+    width: 160px;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+}
+
+.outer-menu-item:hover {
+    background-color: #9b87d0;
+}
+
+.menu-title {
+    display: block;
+    line-height: 50px;
+    font-weight: bold;
+}
+
+/* 풀다운 메뉴 */
+.inner-menu {
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.inner-menu-item,
+.inner-menu li {
+    text-align: center;
+}
+
+.inner-menu li a {
+    display: block;
+    padding: 15px;
+    font-size: 14px;
+    color: #514080;
+}
+
+.inner-menu li a:hover {
+    background-color: #e5dcfa;
+}
+
+/* 본문 */
+main {
+    background-color: white;
+    padding: 40px;
+}
+
+main h2 {
+    color: #7965b5;
+    margin-bottom: 15px;
+}
+
+main h3 {
+    color: #514080;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+main p {
+    color: #666666;
+}
+
+/* 푸터 */
+footer {
+    background-color: #514080;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    border-radius: 0 0 15px 15px;
+}
