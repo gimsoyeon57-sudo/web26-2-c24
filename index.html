@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go to home</title>
+    <title>My Web Archive</title>
 
     <style>
         * {
@@ -12,83 +13,185 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: "맑은 고딕", sans-serif;
             background: #f4eee6;
             color: #59463a;
-            max-width: 960px;
-            margin: 40px auto;
-            padding: 35px;
-            border-radius: 18px;
-            background-color: #fffdf9;
-            box-shadow: 0 5px 25px rgba(90, 65, 45, 0.12);
-        }
-
-        html {
-            background: #e9dbcb;
-        }
-
-        h1 {
-            background: linear-gradient(135deg, #eadccd, #d9c2aa);
-            color: #59463a;
-            text-align: center;
-            padding: 35px;
-            border-radius: 12px;
-            font-size: 28px;
-            letter-spacing: 3px;
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            font-family: Georgia, serif;
-            font-size: 24px;
-            font-weight: normal;
-            color: #80634d;
-            border-left: 5px solid #bca38d;
-            padding-left: 12px;
-            margin: 25px 0 18px;
-        }
-
-        h3 {
-            font-size: 16px;
-            color: #947b67;
-            margin: 15px 0;
+            font-family: "맑은 고딕", sans-serif;
         }
 
         a {
-            display: block;
             text-decoration: none;
-            color: #79685b;
+            color: inherit;
+        }
+
+        #page-wrapper {
+            max-width: 1100px;
+            margin: 35px auto;
+            background: #fffdf9;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(90, 65, 45, 0.12);
+        }
+
+        header {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #eadccd, #d9c2aa);
+            text-align: center;
+            border-radius: 18px 18px 0 0;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            font-weight: normal;
+            font-style: italic;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 15px;
             font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #fffdf9;
+            border-bottom: 1px solid #e5d7c9;
+        }
+
+        nav a {
+            padding: 18px 30px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #eadccd;
+        }
+
+        #content {
+            display: flex;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        main {
+            width: 75%;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: normal;
+            margin: 10px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #d9c2aa;
+        }
+
+        article {
+            background: #fffdfa;
+            border: 1px solid #e8ded1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(90, 65, 45, 0.05);
+        }
+
+        article h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: normal;
+            border-left: 4px solid #bca38d;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        article h3 {
+            color: #947b67;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        article a {
+            display: block;
+            padding: 12px 15px;
+            margin: 7px 0;
+            background: #faf7f2;
+            border-radius: 7px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            transition: 0.2s;
+        }
+
+        article a:hover {
+            background: #e9dbcb;
+            transform: translateX(5px);
+        }
+
+        aside {
+            width: 25%;
+        }
+
+        .aside-list {
             background: #faf7f2;
             border: 1px solid #e8ded1;
-            border-radius: 8px;
-            padding: 13px 20px;
-            margin: 8px 0;
-            transition: 0.3s;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
         }
 
-        a:hover {
+        .aside-list h3 {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: normal;
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #d9c2aa;
+        }
+
+        .aside-list a {
+            display: block;
+            padding: 9px 0;
+            font-size: 13px;
+        }
+
+        .aside-list a:hover {
+            color: #b18c6d;
+        }
+
+        footer {
             background: #e9dbcb;
-            color: #59463a;
-            transform: translateX(5px);
-            box-shadow: 0 3px 8px rgba(90, 65, 45, 0.1);
+            text-align: center;
+            padding: 30px;
+            border-radius: 0 0 18px 18px;
+            font-family: Georgia, serif;
+            font-size: 14px;
         }
 
-        hr {
-            border: 0;
-            border-top: 1px solid #e5d7c9;
-            margin: 30px 0;
-        }
-
-        @media (max-width: 700px) {
-            body {
-                margin: 15px;
-                padding: 20px;
+        @media (max-width: 750px) {
+            #page-wrapper {
+                margin: 10px;
             }
 
-            h1 {
-                font-size: 24px;
+            #content {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            main, aside {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                padding: 15px;
             }
         }
     </style>
@@ -96,62 +199,253 @@
 
 <body>
 
-    <h1>[수업 실습]</h1>
-    <hr>
+<div id="page-wrapper">
 
-    <h2>chapter2</h2>
-    <a href="chapter2/01 HTML_Page.html">01 HTML_Page.html</a>
-    <a href="chapter2/01 주석.html">01 주석.html</a>
-    <a href="chapter2/02 HTML_PageWithStyle.html">02 HTML_PageWithStyle.html</a>
-    <a href="chapter2/04 HTML_PageWithLink.html">04 HTML_PageWithLink.html</a>
-    <a href="chapter2/05 HTML_PageIthStyle.html">05 HTML_PageIthStyle.html</a>
-    <a href="chapter2/07 HTML_PageWithOuterScrript.html">07 HTML_PageWithOuterScrript.html</a>
-    <a href="chapter2/08 HTML_PageWithOuterScrript.html">08 HTML_PageWithOuterScrript.html</a>
+    <header id="top">
+        <h1>My Web Archive</h1>
+        <p>프론트엔드 개발 기초</p>
+    </header>
 
-    <hr>
+    <nav>
+        <a href="#top">HOME</a>
+        <a href="#practice">수업 실습</a>
+        <a href="#assignment">과제</a>
+        <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24">
+            GitHub
+        </a>
+    </nav>
 
-    <h2>chapter3</h2>
-    <a href="chapter3/1text_header.html">1text_header.html</a>
-    <a href="chapter3/3text_content.html">3text_content.html</a>
-    <a href="chapter3/5_text_anchor.html">5_text_anchor.html</a>
-    <a href="chapter3/10nested_lis.html">10nested_lis.html</a>
+    <div id="content">
 
-    <hr>
+        <main>
 
-    <h2>chapter4</h2>
-    <a href="chapter4/1form_basic.html">1form_basic.html</a>
-    <a href="chapter4/2note_form.html">2note_form.html</a>
-    <a href="chapter4/4form_selectBasic.html">4form_selectBasic.html</a>
-    <a href="chapter4/8note_textarea.html">8note_textarea.html</a>
-    <a href="chapter4/9space_block.html">9space_block.html</a>
-    <a href="chapter4/12space_semanticless.html">12space_semanticless.html</a>
-    <a href="chapter4/13space_semantic.html">13space_semantic.html</a>
+            <h1 class="section-title" id="practice">[수업 실습]</h1>
 
-    <hr>
+            <article id="ch2">
+                <h2>chapter2</h2>
+                <a href="01 HTML_Page.html">01 HTML_Page.html</a>
+                <a href="01 주석.html">01 주석.html</a>
+                <a href="02 HTML_PageWithStyle.html">02 HTML_PageWithStyle.html</a>
+                <a href="03Style.css">03Style.css</a>
+                <a href="04 HTML_PageWithLink.html">04 HTML_PageWithLink.html</a>
+                <a href="05 HTML_PageWIthStyle.html">05 HTML_PageWIthStyle.html</a>
+                <a href="06 OuterJavaScript.js">06 OuterJavaScript.js</a>
+                <a href="07 HTML_PageWithOuterScrript.html">07 HTML_PageWithOuterScrript.html</a>
+            </article>
 
-    <h2>chapter5</h2>
-    <a href="chapter5/1selector_wildcard.html">1selector_wildcard.html</a>
-    <a href="chapter5/5etc_action.html">5etc_action.html</a>
-    <a href="chapter5/9attribute_Basic.html">9attribute_Basic.html</a>
-    <a href="chapter5/11desc_descendants.html">11desc_descendants.html</a>
-    <a href="chapter5/13desc_tableWithChildren.html">13desc_tableWithChildren.html</a>
+            <article id="ch3">
+                <h2>chapter3</h2>
+                <a href="chapter3/1text_header.html">1text_header.html</a>
+                <a href="chapter3/3text_content.html">3text_content.html</a>
+                <a href="chapter3/5_text_anchor.html">5_text_anchor.html</a>
+                <a href="chapter3/10nested_lis.html">10nested_lis.html</a>
+            </article>
 
-    <hr>
+            <article id="ch4">
+                <h2>chapter4</h2>
+                <a href="1form_basic.html">1form_basic.html</a>
+                <a href="2note_form.html">2note_form.html</a>
+                <a href="4form_selectBasic.html">4form_selectBasic.html</a>
+                <a href="8note_textarea.html">8note_textarea.html</a>
+                <a href="9space_block.html">9space_block.html</a>
+                <a href="chapter4/12space_semanticless.html">12space_semanticless.html</a>
+                <a href="chapter4/13space_semantic.html">13space_semantic.html</a>
+            </article>
 
-    <h2>chapter6</h2>
-    <a href="chapter6/1_box_widthHeight.html">1_box_widthHeight.html</a>
-    <a href="chapter6/5border_basic.html">5border_basic.html</a>
-    <a href="chapter6/8display_none.html">8display_none.html</a>
-    <a href="chapter6/14background_image.html">14background_image.html</a>
+            <article id="ch5">
+                <h2>chapter5</h2>
+                <a href="chapter5/1selector_wildcard.html">1selector_wildcard.html</a>
+                <a href="chapter5/5etc_action.html">5etc_action.html</a>
+                <a href="chapter5/9attribute_Basic.html">9attribute_Basic.html</a>
+                <a href="chapter5/11desc_descendants.html">11desc_descendants.html</a>
+                <a href="chapter5/13desc_tableWithChildren.html">13desc_tableWithChildren.html</a>
+            </article>
 
-    <hr>
+            <article id="ch6">
+                <h2>chapter6</h2>
+                <a href="chapter6/1_box_widthHeight.html">1_box_widthHeight.html</a>
+                <a href="chapter6/5border_basic.html">5border_basic.html</a>
+                <a href="chapter6/8display_none.html">8display_none.html</a>
+                <a href="chapter6/14background_image.html">14background_image.html</a>
+            </article>
 
-    <h1>[과제]</h1>
+            <article id="ch7">
+                <h2>chapter7</h2>
+                <a href="1floatWithOverflow1.html">1floatWithOverflow1.html</a>
+                <a href="2noteclear.html">2noteclear.html</a>
+                <a href="3marginWidth.html">3marginWidth.html</a>
+                <a href="4oneTrueLayout.html">4oneTrueLayout.html</a>
+                <a href="5note_flex.html">5note_flex.html</a>
+                <a href="6absolutePosition.html">6absolutePosition.html</a>
+                <a href="7absolutePosition_align.html">7absolutePosition_align.html</a>
+                <a href="8fixedBar.html">8fixedBar.html</a>
+                <a href="9ellipsis.html">9ellipsis.html</a>
+            </article>
 
-    <h2>week9</h2>
-    <h3>종합예제</h3>
-    <a href="week9/blog.html">1. 블로그 html</a>
-    <a href="week9/blog.css">2. 블로그 css</a>
+            <article id="ch8">
+                <h2>chapter8</h2>
+                <div id="files8"></div>
+                <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24/tree/main/chapter_8">
+                    chapter_8 폴더
+                </a>
+            </article>
+
+            <article id="ch9">
+                <h2>chapter9</h2>
+                <a href="1output_alert.html">1output_alert.html</a>
+                <a href="3variable_use.html">3variable_use.html</a>
+                <a href="4output_alert.html">4output_alert.html</a>
+                <a href="5condition_getDate.html">5condition_getDate.html</a>
+                <a href="6condition_date.html">6condition_date.html</a>
+                <a href="7condition_else.html">7condition_else.html</a>
+                <a href="8condition_duplication.html">8condition_duplication.html</a>
+
+                <div id="files9"></div>
+                <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24/tree/main/chapter_9">
+                    chapter_9 폴더
+                </a>
+            </article>
+
+            <article id="ch10">
+                <h2>chapter10</h2>
+                <a href="1dom_basic.html">1dom_basic.html</a>
+                <a href="2dom_fault.html">2dom_fault.html</a>
+                <a href="3dom_correct.html">3dom_correct.html</a>
+                <a href="4note_scriptFirst.html">4note_scriptFirst.html</a>
+                <a href="5dom_event.html">5dom_event.html</a>
+                <a href="6select_id.html">6select_id.html</a>
+                <a href="7select_query.html">7select_query.html</a>
+                <a href="8select_all.html">8select_all.html</a>
+
+                <div id="files10"></div>
+                <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24/tree/main/chapter_10">
+                    chapter_10 폴더
+                </a>
+            </article>
+
+            <article id="ch11">
+                <h2>chapter11</h2>
+                <div id="files11"></div>
+                <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24/tree/main/chapter_11">
+                    chapter_11 폴더
+                </a>
+            </article>
+
+            <h1 class="section-title" id="assignment">[과제]</h1>
+
+            <article>
+                <h2>week9</h2>
+                <h3>종합예제</h3>
+                <a href="week9/blog.html">1. 블로그 html</a>
+                <a href="week9/blog.css">2. 블로그 css</a>
+            </article>
+
+            <article>
+                <h2>jQuery</h2>
+                <h3>풀다운 메뉴</h3>
+                <a href="HTML.html">1. HTML.html</a>
+                <a href="CSS.css">2. CSS.css</a>
+                <a href="JS.js">3. JS.js</a>
+            </article>
+
+            <article>
+                <h2>jQuery Event</h2>
+                <h3>카페 메뉴 추천</h3>
+                <a href="cafe.html">1. cafe.html</a>
+            </article>
+
+        </main>
+
+        <aside>
+
+            <div class="aside-list">
+                <h3>Category</h3>
+                <a href="#practice">수업 실습</a>
+                <a href="#assignment">과제</a>
+            </div>
+
+            <div class="aside-list">
+                <h3>Chapter</h3>
+                <a href="#ch2">Chapter 2</a>
+                <a href="#ch3">Chapter 3</a>
+                <a href="#ch4">Chapter 4</a>
+                <a href="#ch5">Chapter 5</a>
+                <a href="#ch6">Chapter 6</a>
+                <a href="#ch7">Chapter 7</a>
+                <a href="#ch8">Chapter 8</a>
+                <a href="#ch9">Chapter 9</a>
+                <a href="#ch10">Chapter 10</a>
+                <a href="#ch11">Chapter 11</a>
+            </div>
+
+            <div class="aside-list">
+                <h3>Assignment</h3>
+                <a href="week9/blog.html">블로그 만들기</a>
+                <a href="HTML.html">풀다운 메뉴</a>
+                <a href="cafe.html">카페 메뉴 추천</a>
+            </div>
+
+            <div class="aside-list">
+                <h3>Link</h3>
+                <a href="https://github.com/gimsoyeon57-sudo/web26-2-c24">
+                    GitHub Repository
+                </a>
+                <a href="#top">맨 위로 이동 ↑</a>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        Copyright © 2026 My Web Archive
+    </footer>
+
+</div>
+
+<script>
+    const repository =
+        "https://api.github.com/repos/gimsoyeon57-sudo/web26-2-c24";
+
+    async function loadFiles(folder, elementId) {
+        try {
+            const response = await fetch(
+                repository + "/contents/" + folder
+            );
+
+            if (!response.ok) {
+                throw new Error("파일 목록 조회 실패");
+            }
+
+            const files = await response.json();
+            const container = document.getElementById(elementId);
+
+            files.forEach(function(file) {
+                if (file.type === "file" &&
+                    /\.(html|css|js)$/i.test(file.name)) {
+
+                    const link = document.createElement("a");
+
+                    link.href = file.path
+                        .split("/")
+                        .map(encodeURIComponent)
+                        .join("/");
+
+                    link.textContent = file.name;
+
+                    container.appendChild(link);
+                }
+            });
+        } catch (error) {
+            console.log(folder + ": " + error.message);
+        }
+    }
+
+    loadFiles("chapter_8", "files8");
+    loadFiles("chapter_9", "files9");
+    loadFiles("chapter_10", "files10");
+    loadFiles("chapter_11", "files11");
+</script>
 
 </body>
 </html>
